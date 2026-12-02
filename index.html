@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SİNEKLİK CAM BALKON DÜNYASI - Ödeme ve IBAN Bilgileri</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Montserrat, Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        brand: ['Montserrat', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navyDeep: '#1C1B5E',
+                        navyDark: '#12113E',
+                        navyLight: '#2E2D85',
+                        iceBlue: '#F3F8FC',
+                        glassSky: '#D9ECFA',
+                        glassAccent: '#3B82F6',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Mimari buz beyazı ve açık cam mavisi arka plan */
+        body {
+            background-color: #F3F8FC;
+            background-image: 
+                radial-gradient(circle at 50% 6%, rgba(147, 197, 253, 0.34) 0%, rgba(217, 236, 250, 0.15) 42%, transparent 70%),
+                radial-gradient(circle at 88% 85%, rgba(28, 27, 94, 0.07) 0%, transparent 48%),
+                radial-gradient(circle at 12% 80%, rgba(56, 189, 248, 0.12) 0%, transparent 45%),
+                linear-gradient(170deg, #FFFFFF 0%, #F2F7FC 52%, #E6F0F9 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Mimari Cam Panel (Glassmorphism) Ana Kart */
+        .glass-panel-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(28, 27, 94, 0.16);
+            box-shadow: 
+                0 24px 60px -12px rgba(28, 27, 94, 0.13),
+                0 8px 24px -6px rgba(59, 130, 246, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
+        }
+
+        /* Kopyalanabilir Bilgi Kutucukları */
+        .copy-box {
+            background: rgba(248, 251, 255, 0.92);
+            border: 1px solid rgba(28, 27, 94, 0.14);
+            transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .copy-box:hover {
+            background: #FFFFFF;
+            border-color: #1C1B5E;
+            box-shadow: 0 10px 26px -8px rgba(28, 27, 94, 0.18);
+            transform: translateY(-1.5px);
+        }
+
+        .copy-box:active {
+            transform: scale(0.986);
+        }
+
+        /* Alıcı İsim Vurgu Kutusu */
+        .recipient-box {
+            background: linear-gradient(135deg, rgba(28, 27, 94, 0.06) 0%, rgba(217, 236, 250, 0.45) 100%);
+            border: 1.5px solid rgba(28, 27, 94, 0.26);
+        }
+
+        /* Şirket Hesabı Özel Vurgu Kutusu (Enpara) */
+        .company-box {
+            background: linear-gradient(135deg, rgba(28, 27, 94, 0.045) 0%, rgba(235, 245, 255, 0.95) 100%);
+            border: 1.5px solid rgba(28, 27, 94, 0.28);
+        }
+
+        /* Kopyalama Anındaki Aktif Parlama Durumu */
+        .copy-box.copied-active {
+            border-color: #1C1B5E;
+            background: rgba(217, 236, 250, 0.55);
+            box-shadow: 0 0 0 2px rgba(28, 27, 94, 0.16);
+        }
+    </style>
+</head>
+<body class="text-[#1C1B5E] flex flex-col items-center justify-center p-3.5 sm:p-7 antialiased selection:bg-[#1C1B5E] selection:text-white relative">
+
+    <!-- Arka Plan Mimari Cam Balkon Izgarası ve Diyagonal Cam Yansıması -->
+    <svg class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-45" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <pattern id="arch-glass-grid" width="80" height="80" patternUnits="userSpaceOnUse">
+                <path d="M 80 0 L 0 0 0 80" fill="none" stroke="rgba(28, 27, 94, 0.055)" stroke-width="1"/>
+                <path d="M 0 80 L 80 0" fill="none" stroke="rgba(147, 197, 253, 0.14)" stroke-width="0.8"/>
+            </pattern>
+            <linearGradient id="bgGlassSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.6"/>
+                <stop offset="50%" stop-color="#BAE6FD" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+            </linearGradient>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#arch-glass-grid)"/>
+        <polygon points="0,0 520,0 180,900 0,900" fill="url(#bgGlassSheen)"/>
+    </svg>
+
+    <!-- Ana İçerik Kapsayıcısı -->
+    <div class="relative z-10 w-full max-w-lg flex flex-col items-center">
+
+        <!-- Üst Merkez: SİNEKLİK CAM BALKON DÜNYASI Özel Gömülü SVG Logo -->
+        <header class="mb-4 sm:mb-6 flex flex-col items-center select-none w-full">
+            <svg class="w-full max-w-[330px] sm:max-w-[390px] h-auto drop-shadow-[0_10px_24px_rgba(28,27,94,0.10)]" viewBox="0 0 540 385" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SİNEKLİK CAM BALKON DÜNYASI - @sineklikpendunyasi Logo">
+                <defs>
+                    <!-- Cam Balkon Mavi-Beyaz Yansıma Gradyanı -->
+                    <linearGradient id="glassPaneReflect" x1="225" y1="25" x2="435" y2="165" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#89BDF0"/>
+                        <stop offset="28%" stop-color="#CBE4FA"/>
+                        <stop offset="55%" stop-color="#F8FCFF"/>
+                        <stop offset="78%" stop-color="#B6D9F7"/>
+                        <stop offset="100%" stop-color="#E6F2FC"/>
+                    </linearGradient>
+
+                    <!-- Sineklik İnce Tül Deseni -->
+                    <pattern id="fineMeshScreen" width="4.5" height="4.5" patternUnits="userSpaceOnUse">
+                        <path d="M 4.5 0 L 0 0 0 4.5" fill="none" stroke="#1C1B5E" stroke-opacity="0.26" stroke-width="0.65"/>
+                    </pattern>
+
+                    <!-- Instagram İkon Gradyanı -->
+                    <linearGradient id="instaGrad" x1="115" y1="365" x2="160" y2="320" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#F58529"/>
+                        <stop offset="35%" stop-color="#DD2A7B"/>
+                        <stop offset="75%" stop-color="#8134AF"/>
+                        <stop offset="100%" stop-color="#515BD4"/>
+                    </linearGradient>
+
+                    <!-- Instagram Yazı Gradyanı -->
+                    <linearGradient id="instaTextGrad" x1="172" y1="345" x2="430" y2="345" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#F58529"/>
+                        <stop offset="45%" stop-color="#DD2A7B"/>
+                        <stop offset="100%" stop-color="#515BD4"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- 1. 3D MİMARİ CAM BALKON VE SİNEKLİK ÇİZİMİ -->
+                <g id="balcony-enclosure">
+                    <!-- Alt Zemin Perspektif Gölgesi -->
+                    <polygon points="132,166 266,154 432,169 266,169" fill="#1C1B5E"/>
+
+                    <!-- Sağ Taraf Açılı Cam Balkon Panelleri (Arka Plan Cam Dolgusu) -->
+                    <polygon points="228,38 266,24 426,68 426,164 266,149 228,155" fill="url(#glassPaneReflect)"/>
+
+                    <!-- Diyagonal Beyaz Cam Parlama Şeritleri -->
+                    <polygon points="234,112 266,52 292,58 245,148" fill="#FFFFFF" fill-opacity="0.62"/>
+                    <polygon points="315,152 362,64 388,71 338,155" fill="#FFFFFF" fill-opacity="0.58"/>
+                    <polygon points="382,158 412,92 422,96 396,160" fill="#FFFFFF" fill-opacity="0.52"/>
+
+                    <!-- Dış Üst Saçak / Çatı Profili -->
+                    <polygon points="154,53 266,15 434,63 434,70 266,23 154,60" fill="#1C1B5E"/>
+
+                    <!-- Sol Sineklik Kapısı Dış Kasası ve Tül Dolgusu -->
+                    <rect x="157" y="59" width="66" height="101" fill="#F8FBFF" stroke="#1C1B5E" stroke-width="5.5"/>
+                    <rect x="163" y="65" width="54" height="89" fill="url(#fineMeshScreen)"/>
+                    <!-- Sineklik Kapı Kolu -->
+                    <path d="M 227 104 L 231 104 L 231 115 L 227 115" fill="none" stroke="#1C1B5E" stroke-width="2.4" stroke-linejoin="round"/>
+
+                    <!-- Ön Sol Açılı Cam Panel Çerçevesi (Köşe Direği ile Sol Kasa Arası) -->
+                    <polygon points="228,38 266,24 266,149 228,155" fill="none" stroke="#1C1B5E" stroke-width="5"/>
+                    <!-- Orta Yatay Korkuluk Kayıt Profili (Sol Cam Panel) -->
+                    <line x1="228" y1="117" x2="266" y2="111" stroke="#1C1B5E" stroke-width="4.2"/>
+
+                    <!-- Sağ Perspektif Cam Balkon Çerçevesi -->
+                    <polygon points="266,24 426,68 426,164 266,149" fill="none" stroke="#1C1B5E" stroke-width="4.5"/>
+                    <!-- Orta Yatay Korkuluk Kayıt Profili (Sağ Cam Paneller) -->
+                    <line x1="266" y1="111" x2="426" y2="136" stroke="#1C1B5E" stroke-width="3.8"/>
+
+                    <!-- Dikey Cam Kanat Ara Fitilleri (4 Kanat) -->
+                    <line x1="308" y1="36" x2="308" y2="153" stroke="#1C1B5E" stroke-width="2.4"/>
+                    <line x1="348" y1="47" x2="348" y2="157" stroke="#1C1B5E" stroke-width="2.4"/>
+                    <line x1="388" y1="58" x2="388" y2="160" stroke="#1C1B5E" stroke-width="2.4"/>
+                    <line x1="413" y1="65" x2="413" y2="163" stroke="#1C1B5E" stroke-width="2.2"/>
+                </g>
+
+                <!-- 2. ANA BAŞLIK: SİNEKLİK -->
+                <text x="270" y="232" text-anchor="middle" font-family="'Montserrat', sans-serif" font-weight="900" font-size="68" letter-spacing="1.5" fill="#1C1B5E">
+                    SİNEKLİK
+                </text>
+
+                <!-- 3. ALT BAŞLIK: — CAM BALKON — -->
+                <line x1="56" y1="264" x2="108" y2="264" stroke="#1C1B5E" stroke-width="4" stroke-linecap="round"/>
+                <text x="270" y="274" text-anchor="middle" font-family="'Montserrat', sans-serif" font-weight="800" font-size="30" letter-spacing="3" fill="#1C1B5E">
+                    CAM BALKON
+                </text>
+                <line x1="432" y1="264" x2="484" y2="264" stroke="#1C1B5E" stroke-width="4" stroke-linecap="round"/>
+
+                <!-- 4. KOYU LACİVERT PİLL ROZET: D Ü N Y A S I -->
+                <rect x="108" y="287" width="324" height="36" rx="10" fill="#1C1B5E"/>
+                <text x="270" y="313" text-anchor="middle" font-family="'Montserrat', sans-serif" font-weight="800" font-size="23" letter-spacing="13" fill="#FFFFFF">
+                    DÜNYASI
+                </text>
+
+                <!-- 5. INSTAGRAM İKONU VE @sineklikpendunyasi -->
+                <g id="instagram-handle" transform="translate(0, 6)">
+                    <!-- Instagram Kamera İkonu -->
+                    <rect x="122" y="332" width="38" height="38" rx="10" stroke="url(#instaGrad)" stroke-width="3.6" fill="none"/>
+                    <circle cx="141" cy="351" r="8.5" stroke="url(#instaGrad)" stroke-width="3.4" fill="none"/>
+                    <circle cx="151.5" cy="340.5" r="2.2" fill="#8134AF"/>
+
+                    <!-- Kullanıcı Adı Metni -->
+                    <text x="171" y="359" text-anchor="start" font-family="'Plus Jakarta Sans', 'Montserrat', sans-serif" font-weight="700" font-size="23.5" letter-spacing="-0.2" fill="url(#instaTextGrad)">
+                        sineklikpendünyası
+                    </text>
+                </g>
+            </svg>
+        </header>
+
+        <!-- Mimari Cam Panel Banka Hesap Bilgileri Kartı -->
+        <main class="w-full glass-panel-card rounded-3xl p-4 sm:p-6">
+            
+            <!-- Üst Başlık ve Yönlendirme -->
+            <div class="flex items-center justify-between mb-3.5 px-0.5">
+                <span class="font-brand text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.16em] text-[#1C1B5E] flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#1C1B5E] animate-pulse"></span>
+                    Banka Hesap Bilgileri
+                </span>
+                <span class="text-[11px] font-medium text-[#1C1B5E]/65">Dokunarak kopyalayın</span>
+            </div>
+
+            <!-- Alt Alta Kopyalanabilir Kutular -->
+            <div class="flex flex-col gap-2.5">
+                
+                <!-- 1. ÜST KUTU: ALICI AD SOYAD (BERKAY BATTAL) -->
+                <button 
+                    type="button"
+                    id="btn-recipient"
+                    onclick="handleCopy('BERKAY BATTAL', 'Alıcı adı (Berkay Battal) kopyalandı', 'btn-recipient', 'badge-recipient')"
+                    class="copy-box recipient-box group w-full text-left rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#1C1B5E]/40"
+                    aria-label="Alıcı Adı Soyadı Berkay Battal Bilgisini Kopyala"
+                >
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2 mb-0.5">
+                            <span class="font-brand text-[10px] font-bold uppercase tracking-[0.16em] text-[#1C1B5E]/75">
+                                ALICI AD SOYAD
+                            </span>
+                            <span id="badge-recipient" class="hidden text-[11px] font-bold text-white bg-[#1C1B5E] px-2.5 py-0.5 rounded-full shadow-sm">
+                                Kopyalandı ✓
+                            </span>
+                        </div>
+                        <span class="block font-brand text-[16px] sm:text-[18px] font-extrabold text-[#1C1B5E] tracking-wide group-hover:text-[#2E2D85] transition-colors">
+                            BERKAY BATTAL
+                        </span>
+                    </div>
+
+                    <div class="shrink-0 w-9 h-9 rounded-xl bg-white border border-[#1C1B5E]/20 group-hover:border-[#1C1B5E] group-hover:bg-[#1C1B5E] flex items-center justify-center text-[#1C1B5E] group-hover:text-white transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                        </svg>
+                    </div>
+                </button>
+
+                <!-- İnce Mimari Ayırıcı Çizgi -->
+                <div class="my-1 h-px bg-gradient-to-r from-transparent via-[#1C1B5E]/20 to-transparent"></div>
+
+                <!-- 2. BANKA: GARANTİ BANKASI -->
+                <button 
+                    type="button"
+                    id="btn-garanti"
+                    onclick="handleCopy('TR760006200100800006644148', 'Garanti Bankası IBAN kopyalandı!', 'btn-garanti', 'badge-garanti')"
+                    class="copy-box group w-full text-left rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#1C1B5E]/40"
+                    aria-label="Garanti Bankası IBAN Numarasını Kopyala"
+                >
+                    <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[10px] font-brand font-bold uppercase tracking-wider bg-[#1C1B5E]/10 text-[#1C1B5E] border border-[#1C1B5E]/20">
+                                GARANTİ BANKASI
+                            </span>
+                            <span id="badge-garanti" class="hidden text-[11px] font-bold text-white bg-[#1C1B5E] px-2.5 py-0.5 rounded-full shadow-sm">
+                                Kopyalandı ✓
+                            </span>
+                        </div>
+                        <span class="block font-mono text-[13.5px] sm:text-[15px] font-bold text-[#1C1B5E] tracking-tight break-all group-hover:text-[#2E2D85] transition-colors">
+                            TR76 0006 2001 0080 0006 6441 48
+                        </span>
+                    </div>
+
+                    <div class="shrink-0 w-9 h-9 rounded-xl bg-white border border-[#1C1B5E]/20 group-hover:border-[#1C1B5E] group-hover:bg-[#1C1B5E] flex items-center justify-center text-[#1C1B5E] group-hover:text-white transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                        </svg>
+                    </div>
+                </button>
+
+                <!-- 3. BANKA: ENPARA BANK A.Ş. (ŞİRKET HESABI ROZETLİ) -->
+                <button 
+                    type="button"
+                    id="btn-enpara"
+                    onclick="handleCopy('TR070015700000000145553827', 'Enpara Şirket Hesabı IBAN kopyalandı!', 'btn-enpara', 'badge-enpara')"
+                    class="copy-box company-box group w-full text-left rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#1C1B5E]/40"
+                    aria-label="Enpara Bank A.Ş. Şirket Hesabı IBAN Numarasını Kopyala"
+                >
+                    <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[10px] font-brand font-bold uppercase tracking-wider bg-[#1C1B5E]/10 text-[#1C1B5E] border border-[#1C1B5E]/20">
+                                ENPARA BANK A.Ş.
+                            </span>
+                            <!-- ŞİRKET HESABI VURGU ROZETİ -->
+                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[10px] font-brand font-extrabold uppercase tracking-wider bg-[#1C1B5E] text-white shadow-sm">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="4" y="2" width="16" height="20" rx="2" ry="2"/>
+                                    <path d="M9 22v-4h6v4"/>
+                                    <path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/>
+                                    <path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/>
+                                    <path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/>
+                                </svg>
+                                ŞİRKET HESABI
+                            </span>
+                            <span id="badge-enpara" class="hidden text-[11px] font-bold text-white bg-emerald-600 px-2.5 py-0.5 rounded-full shadow-sm">
+                                Kopyalandı ✓
+                            </span>
+                        </div>
+                        <span class="block font-mono text-[13.5px] sm:text-[15px] font-bold text-[#1C1B5E] tracking-tight break-all group-hover:text-[#2E2D85] transition-colors">
+                            TR07 0015 7000 0000 0145 5538 27
+                        </span>
+                    </div>
+
+                    <div class="shrink-0 w-9 h-9 rounded-xl bg-white border border-[#1C1B5E]/25 group-hover:border-[#1C1B5E] group-hover:bg-[#1C1B5E] flex items-center justify-center text-[#1C1B5E] group-hover:text-white transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                        </svg>
+                    </div>
+                </button>
+
+                <!-- 4. BANKA: YAPI KREDİ -->
+                <button 
+                    type="button"
+                    id="btn-yapikredi"
+                    onclick="handleCopy('TR560006701000000098465827', 'Yapı Kredi IBAN kopyalandı!', 'btn-yapikredi', 'badge-yapikredi')"
+                    class="copy-box group w-full text-left rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#1C1B5E]/40"
+                    aria-label="Yapı Kredi IBAN Numarasını Kopyala"
+                >
+                    <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[10px] font-brand font-bold uppercase tracking-wider bg-[#1C1B5E]/10 text-[#1C1B5E] border border-[#1C1B5E]/20">
+                                YAPI KREDİ
+                            </span>
+                            <span id="badge-yapikredi" class="hidden text-[11px] font-bold text-white bg-[#1C1B5E] px-2.5 py-0.5 rounded-full shadow-sm">
+                                Kopyalandı ✓
+                            </span>
+                        </div>
+                        <span class="block font-mono text-[13.5px] sm:text-[15px] font-bold text-[#1C1B5E] tracking-tight break-all group-hover:text-[#2E2D85] transition-colors">
+                            TR56 0006 7010 0000 0098 4658 27
+                        </span>
+                    </div>
+
+                    <div class="shrink-0 w-9 h-9 rounded-xl bg-white border border-[#1C1B5E]/20 group-hover:border-[#1C1B5E] group-hover:bg-[#1C1B5E] flex items-center justify-center text-[#1C1B5E] group-hover:text-white transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                        </svg>
+                    </div>
+                </button>
+
+                <!-- 5. BANKA: AKBANK -->
+                <button 
+                    type="button"
+                    id="btn-akbank"
+                    onclick="handleCopy('TR040004600678888000187813', 'Akbank IBAN kopyalandı!', 'btn-akbank', 'badge-akbank')"
+                    class="copy-box group w-full text-left rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#1C1B5E]/40"
+                    aria-label="Akbank IBAN Numarasını Kopyala"
+                >
+                    <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[10px] font-brand font-bold uppercase tracking-wider bg-[#1C1B5E]/10 text-[#1C1B5E] border border-[#1C1B5E]/20">
+                                AKBANK
+                            </span>
+                            <span id="badge-akbank" class="hidden text-[11px] font-bold text-white bg-[#1C1B5E] px-2.5 py-0.5 rounded-full shadow-sm">
+                                Kopyalandı ✓
+                            </span>
+                        </div>
+                        <span class="block font-mono text-[13.5px] sm:text-[15px] font-bold text-[#1C1B5E] tracking-tight break-all group-hover:text-[#2E2D85] transition-colors">
+                            TR04 0004 6006 7888 8000 1878 13
+                        </span>
+                    </div>
+
+                    <div class="shrink-0 w-9 h-9 rounded-xl bg-white border border-[#1C1B5E]/20 group-hover:border-[#1C1B5E] group-hover:bg-[#1C1B5E] flex items-center justify-center text-[#1C1B5E] group-hover:text-white transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                        </svg>
+                    </div>
+                </button>
+
+            </div>
+
+            <!-- Alt Bilgilendirme Notu -->
+            <div class="mt-5 pt-3.5 border-t border-[#1C1B5E]/12 text-center">
+                <p class="text-[11px] text-[#1C1B5E]/70">
+                    Herhangi bir IBAN'a dokunduğunuzda banka uygulamaları için <strong class="font-bold text-[#1C1B5E]">boşluksuz</strong> kopyalanır.
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Alt Kısım Koyu Lacivert Toast Bildirimi -->
+    <div 
+        id="toast" 
+        role="status" 
+        aria-live="polite"
+        class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-6 opacity-0 pointer-events-none transition-all duration-300 ease-out z-50 bg-[#1C1B5E] text-white text-sm font-semibold px-5 py-3 rounded-full border border-sky-300/40 shadow-[0_14px_34px_rgba(28,27,94,0.35)] flex items-center gap-2.5 whitespace-nowrap"
+    >
+        <span class="w-5 h-5 rounded-full bg-sky-400 flex items-center justify-center text-[#1C1B5E] shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+            </svg>
+        </span>
+        <span id="toast-message" class="tracking-wide">Kopyalandı</span>
+    </div>
+
+    <script>
+        let toastTimer = null;
+        const badgeTimers = {};
+
+        /**
+         * Tıklanan bilgiyi panoya kopyalar ve kutu içi rozet ile alt toast bildirimini tetikler.
+         */
+        function handleCopy(textToCopy, toastText, boxId, badgeId) {
+            copyToClipboard(textToCopy);
+            triggerBoxFeedback(boxId, badgeId);
+            showNavyToast(toastText);
+        }
+
+        /**
+         * Tüm tarayıcılar, mobil cihazlar ve WebView/iFrame ortamları için uyumlu pano kopyalama
+         */
+        function copyToClipboard(text) {
+            try {
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-9999px';
+                textArea.style.top = '0';
+                document.body.appendChild(textArea);
+                
+                textArea.focus();
+                textArea.select();
+                textArea.setSelectionRange(0, 99999);
+                
+                const copied = document.execCommand('copy');
+                document.body.removeChild(textArea);
+
+                if (!copied && navigator.clipboard) {
+                    navigator.clipboard.writeText(text);
+                }
+            } catch (err) {
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(text).catch(e => console.error('Kopyalama hatası:', e));
+                }
+            }
+        }
+
+        /**
+         * Tıklanan kutunun içinde 'Kopyalandı ✓' rozetini gösterir
+         */
+        function triggerBoxFeedback(boxId, badgeId) {
+            const box = document.getElementById(boxId);
+            const badge = document.getElementById(badgeId);
+            if (!box || !badge) return;
+
+            box.classList.add('copied-active');
+            badge.classList.remove('hidden');
+
+            if (badgeTimers[boxId]) {
+                clearTimeout(badgeTimers[boxId]);
+            }
+
+            badgeTimers[boxId] = setTimeout(() => {
+                box.classList.remove('copied-active');
+                badge.classList.add('hidden');
+            }, 1800);
+        }
+
+        /**
+         * Alt kısımda koyu lacivert bildirim çubuğunu gösterir
+         */
+        function showNavyToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            if (!toast || !toastMsg) return;
+
+            toastMsg.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-6');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            if (toastTimer) {
+                clearTimeout(toastTimer);
+            }
+
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-6');
+            }, 2200);
+        }
+    </script>
+</body>
+</html>
